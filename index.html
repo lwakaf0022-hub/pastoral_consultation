@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pastoral Consultation Booking | Kingdom of God Centre</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4; }
+    header { background: #000; text-align: center; padding: 20px; }
+    header img { max-width: 220px; }
+    .container { max-width: 700px; margin: 30px auto; background: white; padding: 25px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    h1 { text-align: center; color: #333; }
+    p { color: #444; }
+    .note { background:#f9f3d6; padding:10px; border-left:4px solid #d4af37; margin-bottom:20px; font-size:14px; }
+    label { display: block; margin-top: 15px; font-weight: bold; }
+    input, textarea, select { width: 100%; padding: 10px; margin-top: 5px; border-radius: 5px; border: 1px solid #ccc; font-size: 14px; }
+    button { margin-top: 20px; width: 100%; padding: 12px; background: #d4af37; color: black; border: none; border-radius: 5px; font-size: 16px; font-weight: bold; cursor: pointer; }
+    button:hover { background: #c49a2e; }
+    footer { text-align: center; margin: 20px; color: #777; }
+  </style>
+</head>
+<body>
+
+<header>
+  <!-- Make sure your logo file is named exactly: logo.png -->
+  <img src="logo.png" alt="Kingdom of God Centre Logo">
+</header>
+
+<div class="container">
+  <h1>
+    Pastoral Consultation Booking<br>
+    Prise de rendez-vous pour consultation pastorale
+  </h1>
+
+  <p><strong>English:</strong><br>
+  Book a confidential consultation with Pastor Jean Jacques Diba. Consultations are available 3 days per week and all requests are reviewed manually.</p>
+
+  <p><strong>Français :</strong><br>
+  Prenez rendez-vous pour une consultation confidentielle avec le Pasteur Jean Jacques Diba. Les consultations sont disponibles 3 jours par semaine et toutes les demandes sont examinées manuellement.</p>
+
+  <div class="note">
+    <strong>Schedule information / Information sur l’horaire:</strong><br><br>
+    <strong>Sunday / Dimanche:</strong> 1:50 PM – 3:00 PM (after service)<br>
+    <strong>Friday / Vendredi:</strong> 8:50 PM – 9:50 PM<br>
+    <strong>Thursday / Jeudi:</strong> 7:00 PM – 10:00 PM (Telephone only / Par téléphone seulement)
+  </div>
+
+  <form action="https://formsubmit.co/Pastor@kingdomofgodcentre.com" method="POST">
+    <input type="hidden" name="_captcha" value="false">
+
+    <label>Full Name / Nom complet</label>
+    <input type="text" name="name" required>
+
+    <label>Email / Courriel</label>
+    <input type="email" name="email" required>
+
+    <label>Phone (required for Thursday) / Téléphone (obligatoire pour jeudi)</label>
+    <input type="text" name="phone" id="phone" required>
+
+    <label>Preferred Day / Jour souhaité</label>
+    <select name="day" id="day" required>
+      <option value="">-- Select / Sélectionnez --</option>
+      <option value="Sunday">Sunday (1:50 PM – 3:00 PM) / Dimanche (13h50 – 15h00)</option>
+      <option value="Friday">Friday (8:50 PM – 9:50 PM) / Vendredi (20h50 – 21h50)</option>
+      <option value="Thursday">Thursday (7:00 PM – 10:00 PM, Phone only) / Jeudi (19h00 – 22h00, Téléphone seulement)</option>
+    </select>
+
+    <label>Preferred Time / Heure souhaitée</label>
+    <select name="time" id="time" required>
+      <option value="">-- Select a day first / Sélectionnez un jour d’abord --</option>
+    </select>
+
+    <label>Reason for consultation / Motif de la consultation</label>
+    <textarea name="message" rows="4" required></textarea>
+
+    <button type="submit">Send Request / Envoyer la demande</button>
+  </form>
+</div>
+
+<footer>
+  Kingdom of God Centre © 2026
+</footer>
+
+<script>
+  const daySelect = document.getElementById('day');
+  const timeSelect = document.getElementById('time');
+  const phoneInput = document.getElementById('phone');
+
+  const schedules = {
+    Sunday: [
+      '1:50 PM','2:00 PM','2:10 PM','2:20 PM','2:30 PM','2:40 PM','2:50 PM','3:00 PM'
+    ],
+    Friday: [
+      '8:50 PM','9:00 PM','9:10 PM','9:20 PM','9:30 PM','9:40 PM','9:50 PM'
+    ],
+    Thursday: [
+      '7:00 PM','7:30 PM','8:00 PM','8:30 PM','9:00 PM','9:30 PM','10:00 PM'
+    ]
+  };
+
+  daySelect.addEventListener('change', function() {
+    const day = this.value;
+    timeSelect.innerHTML = '<option value="">-- Select time / Sélectionnez l’heure --</option>';
+
+    if (schedules[day]) {
+      schedules[day].forEach(time => {
+        const option = document.createElement('option');
+        option.value = time;
+        option.textContent = time;
+        timeSelect.appendChild(option);
+      });
+    }
+
+    // If Thursday, phone is mandatory reminder
+    if (day === 'Thursday') {
+      phoneInput.placeholder = 'Phone number required (Thursday is by telephone only)';
+    } else {
+      phoneInput.placeholder = '';
+    }
+  });
+</script>
+
+</body>
+</html>
